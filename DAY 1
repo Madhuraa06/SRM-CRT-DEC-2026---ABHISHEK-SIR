@@ -1,0 +1,230 @@
+QUESTION 1 
+283. MOVE ZEROES
+BRUTE FORCE:
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int [] temp = new int[nums.length];
+        int j=0;
+
+        for(int i=0;i<nums.length;i++){
+            if(nums[j]!=0{
+                temp[j]=nums[i];
+                j++;
+            }
+        }
+        for(int i=0;i<nums.length;i++){
+            nums[i]=temp[i];
+        }
+    }
+}
+
+OPTIMAL APPROACH
+
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int j=0;
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]!=0){
+                if(i!=j){
+                    int t= nums[i];
+                    nums[i]=nums[j];
+                    nums[j]=t;
+                }
+                j++;
+            }
+        }      
+    }
+}
+
+
+QUESTION 2
+217. CONTAINS DUPICATE
+
+BRUTE FORCE APPROACH:
+
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        for(int i=0;i<nums.length;i++){
+            for(int j=i+1; j<nums.length; j++){
+                if(nums[i]==nums[j]){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+}
+
+
+OPTIMAL APPROACH :
+
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        Set<Integer> hashset = new HashSet<>();
+        for (int i=0; i<nums.length;i++){
+            if(!hashset.add(nums[i])){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+
+
+QUESTION 3
+189. ROTATE ARRAY
+
+BRUTE FORCE APPROACH :
+
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int n=nums.length;
+        for(int i=0; i<k; i++){
+            int last=nums[n-1];
+            for(int j=n-1; j>0;j--){
+                nums[j]=nums[j-1];
+            }
+            nums[0]=last;
+        }      
+    }
+}
+
+
+OPTIMAL APPROACH
+
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int n=nums.length;
+        k=k%n;
+        reverse(nums, 0, n-1);
+        reverse(nums,0,k-1);
+        reverse(nums,k,n-1);
+    }
+    private void reverse (int[] nums, int i, int j){
+        while(i<j){
+            int temp=nums[i];
+            nums[i]=nums[j];
+            nums[j]=temp;
+            i++;
+            j--;
+        }
+    }
+}
+
+QUESTION 4 
+PRODUCT OF ARRAY EXCEPT SELF
+
+BRUTE FORCE APPROACH
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int n=nums.length;
+        int[] ans = new int[n];
+        for(int i=0; i<n;i++){
+            int product=1;
+            for(int j=0;j<n;j++){
+                if(j!=i){
+                    product=product*nums[j];
+                }
+            }
+            ans[i]=product;
+        }
+        return ans;        
+    }
+}
+
+OPTIMAL APPROACH
+
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int n=nums.length;
+        int[] ans = new int[n];
+        int[] prefix = new int[n];
+        int[] suffix = new int[n];
+
+        prefix[0]=1;
+        for(int i=1; i<n;i++){
+            prefix[i]=nums[i-1] * prefix[i-1];
+        }
+
+        suffix[n-1]=1;
+        for(int i=n-2; i>=0;i--){
+            suffix[i]=nums[i+1]*suffix[i+1];
+        }
+
+        for(int i=0;i<n;i++){
+            ans[i]=prefix[i]*suffix[i];
+        }
+        return ans;
+    }
+}
+
+
+QUESTION 5
+75. SORT COLORS
+
+BRUTE FORCE APPROACH
+
+class Solution {
+    public void sortColors(int[] nums) {
+        int count0=0;
+        int count1=0;
+        int count2=0;
+        for(int i=0; i<nums.length; i++){
+            if(nums[i]==0){
+                count0++;
+            }
+            else if(nums[i]==1){
+                count1++;
+            }
+            else{
+                count2++;
+            }
+        }
+        for(int i=0;i<nums.length;i++){
+            if(i<count0){
+                nums[i]=0;
+            }
+            else if (i<count0+count1){
+                nums[i]=1;
+            }
+            else{
+                nums[i]=2;
+            }
+        }
+    }
+}
+
+OPTIMAL APPROACH
+
+class Solution {
+    public void sortColors(int[] nums) {
+        int n=nums.length;
+        int start=0;
+        int middle=0;
+        int end=n-1;
+        while(middle<=end){
+            if(nums[middle]==0){
+                int temp=nums[start];
+                nums[start]=nums[middle];
+                nums[middle]=temp;
+                start++;
+                middle++;   
+            }
+            else if(nums[middle]==1){
+                middle++;
+            }
+            else{
+                int temp=nums[middle];
+                nums[middle]=nums[end];
+                nums[end]=temp;
+                end--;
+            }
+        }
+        
+    }
+}
+
+
+QUESTION 6:
+MAXIMUM SUBARRAY
