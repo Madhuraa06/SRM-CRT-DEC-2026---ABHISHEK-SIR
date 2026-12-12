@@ -162,3 +162,83 @@ class Solution {
     }
 }
 
+STACKS 
+
+Question 5 
+Valid Parantheses
+leetcode - 20
+
+
+class Solution {
+    public boolean isValid(String s) {
+        Stack<Character> st = new Stack<>();
+        for(char c: s.toCharArray()){
+            if(c=='('){
+                st.push(')');
+            }
+            else if(c=='['){
+                st.push(']');
+            }
+            else if(c=='{'){
+                st.push('}');
+            }
+            else{
+                if(st.isEmpty() || st.pop()!=c){
+                    return false;
+                }
+            }
+        }
+        return st.isEmpty();        
+    }
+}
+
+Question 6
+Next Greater element - geekforgeeks
+
+class Solution {
+    public ArrayList<Integer> nextLargerElement(int[] arr) {
+        ArrayList<Integer> ans = new ArrayList<>();
+        int n=arr.length;
+        Stack<Integer> st = new Stack<>();
+        for(int i=0;i<n;i++){
+            ans.add(-1);
+        }
+        
+        for(int i=n-1;i>=0;i--){
+            while(!st.isEmpty() && st.peek()<=arr[i]){
+                st.pop();
+            }
+            if(!st.isEmpty()){
+                ans.set(i,st.peek());
+            }
+            st.push(arr[i]);
+        }
+        return ans;
+        
+    }
+}
+
+Question 7
+Remove all adjacent duplicates in string
+leetcode - 1047
+
+class Solution {
+    public String removeDuplicates(String s) {
+        Stack<Character> st = new Stack<>();
+        for(char c: s.toCharArray()){
+            if(!st.isEmpty() && st.peek()==c){
+                st.pop();
+            }else{
+                st.push(c);
+            }
+        }
+        StringBuilder result = new StringBuilder();
+        while(!st.isEmpty()){
+            result.append(st.pop());
+        }
+        return result.reverse().toString();
+
+    }
+}
+
+Question 8
