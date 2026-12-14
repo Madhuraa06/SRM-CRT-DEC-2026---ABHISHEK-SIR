@@ -1,1 +1,90 @@
+Question - 1 
+Evaluate Reverse Polish Notation 
+LeetCode 150 
 
+class Solution {
+    public int evalRPN(String[] tokens) {       
+        Stack<Integer> st = new Stack<>();
+
+        for(String s : tokens){
+            if(s.equals("+") || s.equals("-") || s.equals("*") || s.equals("/")){
+                int b=st.pop();
+                int a=st.pop();
+
+                if (s.equals("+"))
+                    st.push(a + b);
+
+                else if (s.equals("-"))
+                    st.push(a - b);
+
+                else if (s.equals("*"))
+                    st.push(a * b);
+
+                else
+                    st.push(a / b);
+            }
+            else{
+                st.push(Integer.parseInt(s));
+            }
+        }
+        return st.pop();
+    }
+
+
+OR
+
+Long code
+class Solution {
+    public int evalRPN(String[] tokens) {
+        Stack<Integer> st = new Stack<>();
+        for (String c : tokens) {
+            if (c.equals("+")) {
+                int first = st.pop();
+                int second = st.pop();
+                st.push(first + second);
+            } else if (c.equals("*")) {
+                int first = st.pop();
+                int second = st.pop();
+                st.push(first * second);
+            } else if (c.equals("-")) {
+                int first = st.pop();
+                int second = st.pop();
+                st.push(second - first);
+            } else if (c.equals("/")) {
+                int first = st.pop();
+                int second = st.pop();
+                st.push(second / first);
+            } else {
+                st.push(Integer.parseInt(c));
+            }
+        }
+        return st.peek();
+    }
+}
+
+Short Code 
+class Solution {
+    public int evalRPN(String[] tokens) {
+        Stack<Integer> st = new Stack<>();
+        int first, second;
+        for (String c : tokens) {
+            if (c.equals("+")) {
+                st.push(st.pop() + st.pop());
+            } else if (c.equals("*")) {
+                st.push(st.pop() * st.pop());
+            } else if (c.equals("-")) {
+                first = st.pop();
+                second = st.pop();
+                st.push(second - first);
+            } else if (c.equals("/")) {
+                first = st.pop();
+                second = st.pop();
+                st.push(second / first);
+            } else {
+                st.push(Integer.parseInt(c));
+            }
+        }
+        return st.peek();
+    }
+}
+}
