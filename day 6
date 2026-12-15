@@ -73,19 +73,8 @@ class Solution {
 }
 
 
-Question 5
-Decode ways
-leetcode - 91
 
-
-
-
-
-
-
-
-
-QUESTION 6
+QUESTION 5
 Min cost climbing stairs
 leetcode - 746
 
@@ -103,7 +92,7 @@ class Solution {
 }
 
 
-QUESTION 7
+QUESTION 6
 HOUSE ROBBER
 LEETCODE - 198
 
