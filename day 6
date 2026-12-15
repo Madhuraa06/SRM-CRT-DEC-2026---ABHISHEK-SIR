@@ -68,10 +68,14 @@ class Solution {
             return 2;
         }
 
-        return countFriendsPairings(n-1)
-             + (n-1) * countFriendsPairings(n-2);
+        return countFriendsPairings(n-1) + (n-1) * countFriendsPairings(n-2);
     }
 }
+
+
+Question 5
+Decode ways
+leetcode - 91
 
 
 
