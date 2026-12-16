@@ -93,3 +93,77 @@ Question 4
 Combination Sum
 Leetcode - 39
 
+
+class Solution {
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+
+        List<List<Integer>> ans = new ArrayList<>();
+
+        subsetFunc(candidates, ans, 0, new ArrayList<>(), target);
+
+        return ans;
+    }
+
+    public static void subsetFunc(int[] candidates, List<List<Integer>> ans,int index,List<Integer> subList, int target) {
+
+        // Base condition
+        if(target == 0) {
+            ans.add(new ArrayList<>(subList));
+            return;
+        }
+
+        for(int i = index; i < candidates.length; i++) {
+
+            // If candidate is greater than target, skip it
+            if(candidates[i] > target) {
+                continue;
+            }
+
+            // Pick
+            subList.add(candidates[i]);
+
+            // Recursive call (same index because reuse is allowed)
+            subsetFunc(candidates, ans, i, subList,
+                       target - candidates[i]);
+
+            // Backtracking
+            subList.remove(subList.size() - 1);
+        }
+    }
+}
+
+
+(or)
+
+
+class Solution {
+    public static void recursiveFunc(int[] candidates, int target, int index, List<List<Integer>> ans,
+            List<Integer> subList) {
+        // base condition 
+
+        if (target == 0) {
+            ans.add(new ArrayList<>(subList));
+            return;
+        }
+
+        if (index == candidates.length || target < 0) {
+            return;
+        }
+
+        // choice diagram 
+        // pick the first data u r standing on 
+        subList.add(candidates[index]);
+        // subtract it value from target and keep doing this thing
+        recursiveFunc(candidates, target - candidates[index], index, ans, subList);
+        // then backtrack to check other possibility
+        subList.remove(subList.size() - 1);
+        // move to the next index
+        recursiveFunc(candidates, target, index + 1, ans, subList);
+    }
+
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        List<List<Integer>> ans = new ArrayList<>();
+        recursiveFunc(candidates, target, 0, ans, new ArrayList<>());
+        return ans;
+    }
+}
