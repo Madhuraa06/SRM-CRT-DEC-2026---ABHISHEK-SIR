@@ -1,6 +1,6 @@
 Question 1
 Subsets 
-leetcode -78
+leetcode -78 (BACKTRACKING)
 
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
@@ -24,7 +24,7 @@ class Solution {
 
 Question 2
 Subsets II 
-leetcode - 90
+leetcode - 90 (BACKTRACKING)
 
 class Solution {
     public List<List<Integer>> subsetsWithDup(int[] nums) {
@@ -60,3 +60,8 @@ class Solution {
     }
 }
 
+Question 3
+Coin Change
+leetcode - 322 (NOT BACKTRACKING)
+
+RECURSIVE APPROACH
