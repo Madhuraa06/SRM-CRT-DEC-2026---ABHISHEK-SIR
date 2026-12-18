@@ -28,3 +28,75 @@ class Solution {
         
     }
 }    
+
+Question - 2
+Number of Provinces 
+LeetCode - 547 
+Simple Approach in 2D array 
+class Solution {
+
+    public static void dfs(int[][] isConnected, boolean[] visited, int index) {
+        visited[index] = true;
+        for(int i = 0; i < isConnected.length; i++) {
+            if(isConnected[index][i] == 1 && !visited[i]){
+                dfs(isConnected, visited, i);
+            }
+        }
+    }
+
+    public int findCircleNum(int[][] isConnected) {
+        int V = isConnected.length;
+        boolean[] visited = new boolean[V];
+        int count = 0;
+
+        for(int i = 0; i < V; i++) {
+            if(!visited[i]){
+                count++;
+                dfs(isConnected, visited, i);
+            }
+        }
+        return count;
+    }
+}
+ANOTHER SOLUTION
+
+
+Converting Graph in adjacency list
+class Solution {
+
+    public static void dfs(List<Integer>[] adj, boolean[] visited, int index) {
+        visited[index] = true;
+        for (int adjacentNode : adj[index]) {
+            if (!visited[adjacentNode]) {
+                dfs(adj, visited, adjacentNode);
+            }
+        }
+    }
+
+    public int findCircleNum(int[][] isConnected) {
+        int V = isConnected.length;
+        List<Integer>[] adj = new ArrayList[V];
+
+        for (int i = 0; i < V; i++) {
+            adj[i] = new ArrayList<>();
+        }
+        // convert the matrix in list   
+        for (int i = 0; i < V; i++) {
+            for (int j = 0; j < V; j++) {
+                if (isConnected[i][j] == 1 && i != j) {
+                    adj[i].add(j);
+                }
+            }
+        }
+        boolean[] visited = new boolean[V];
+        int count = 0;
+        for (int i = 0; i < V; i++) {
+            if (!visited[i]) {
+                count++;
+                dfs(adj, visited, i);
+            }
+        }
+
+        return count;
+    }
+}
